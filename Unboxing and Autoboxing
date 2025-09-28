@@ -1,0 +1,26 @@
+import java.util.*;
+
+public class SumOfIntegers {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Read space-separated integers as strings
+        String inputLine = sc.nextLine().trim();
+        String[] numbers = inputLine.split("\\s+");
+
+        // Autoboxing into ArrayList<Integer>
+        List<Integer> integerList = new ArrayList<>();
+        for (String numStr : numbers) {
+            integerList.add(Integer.parseInt(numStr)); // parsing + autoboxing
+        }
+
+        // Sum using unboxing
+        int sum = 0;
+        for (Integer num : integerList) { 
+            sum += num; // unboxing happens here
+        }
+
+        System.out.println("Sum = " + sum);
+        sc.close();
+    }
+}
